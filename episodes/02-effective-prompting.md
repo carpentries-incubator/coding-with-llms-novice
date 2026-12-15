@@ -397,16 +397,16 @@ changes do.
 By asking for "the simplest way possible," you encourage the AI to make minimal changes.
 This can help make it easier to understand exactly what changed and why.
 
-### Try It Out! Color Points by Continent
+### Try It Out! Colour Points by Continent
 
 Let's use this template to make a specific modification to our gapminder plot.
-Color the lines according to which continent each country belongs to.
+Colour the lines according to which continent each country belongs to.
 
 Open your AI chatbot and submit the following prompt:
 
 ```
 This is my first time using R. Modify this code in the simplest way
-possible so that the lines are colored by continent. Explain what
+possible so that the lines are coloured by continent. Explain what
 the changes do.
 
 ggplot(gapminder, aes(x = year, y = gdpPercap, group = country)) +
@@ -414,7 +414,7 @@ ggplot(gapminder, aes(x = year, y = gdpPercap, group = country)) +
 ```
 
 Read the response carefully.
-The AI should explain that adding `color = continent` inside the `aes()` function maps the continent variable to the color of each point.
+The AI should explain that adding `color = continent` inside the `aes()` function maps the continent variable to the colour of each point.
 Your modified code should look something like this:
 
 ```r
@@ -426,14 +426,14 @@ Here is one possible explanation that you might get from a chatbot (in this case
 
 > **What changed?**
 >
-> - `color = continent` tells ggplot2 to use the continent column to determine the color of each line.
-> - Because continent is a categorical variable (such as "Asia", "Europe", etc.), ggplot2 automatically gives each continent a different color.
+> - `color = continent` tells ggplot2 to use the continent column to determine the colour of each line.
+> - Because continent is a categorical variable (such as "Asia", "Europe", etc.), ggplot2 automatically gives each continent a different colour.
 > - Everything else stays the same: year is still on the x-axis, and gdpPercap is still on the y-axis.
 >
-> You'll also automatically get a legend showing which color corresponds to each continent.
+> You'll also automatically get a legend showing which colour corresponds to each continent.
 
 Copy the code from the AI response into your R _Console_ pane and run it.
-You should see a line plot where each continent appears in a different color, with a legend automatically added to the right side.
+You should see a line plot where each continent appears in a different colour, with a legend automatically added to the right side.
 
 ![Line plot of year versus GDP per capita with lines coloured by continent](
     fig/line-plot-colour-ggplot2.png
