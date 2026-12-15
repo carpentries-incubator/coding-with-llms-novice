@@ -277,7 +277,7 @@ Take a moment to look at the plot you just created. Consider these questions:
 ### Observations
 
 ![GDP per Capita over time for each country in the example data](
-    fig/02-fig1.png
+    fig/line-plot-ggplot2.png
 ){
     alt="Line plot of GDP per capita for each country in the example Gapminder data, at measured at five year intervals between 1952 and 2007."
 }
@@ -436,7 +436,7 @@ Copy the code from the AI response into your R _Console_ pane and run it.
 You should see a line plot where each continent appears in a different color, with a legend automatically added to the right side.
 
 ![Line plot of year versus GDP per capita with lines coloured by continent](
-    fig/02-fig2.png
+    fig/line-plot-colour-ggplot2.png
 ){
     alt="Line plot showing year on the x-axis and GDP per capita on the y-axis, with one line per country coloured by continent, showing different colours for Africa, Americas, Asia, Europe, and Oceania."
 }
@@ -473,7 +473,7 @@ ggplot(gapminder, aes(x = year, y = gdpPercap, group = country, color = continen
 ```
 
 ![Line plot with lines coloured with 30% opacity(
-    fig/02-fig3.png
+    fig/line-plot-alpha-ggplot2.png
 ){
     alt="Modified version of the previous line plot, with transparency applied to the lines so that overlapping lines can be more easily distinguished."
 }
@@ -489,7 +489,7 @@ ggplot( gapminder, aes( year, gdpPercap, group = country, color = continent ) ) 
 ```
 
 ![Line plot with outlier countries labeled](
-    fig/02-fig4.png
+    fig/line-plot-labeled-ggplot2.png
 ){
     alt="Line plot showing year on the x-axis and GDP per capita on the y-axis, with one line per country coloured by continent and high-GDP outlier country labelled as Kuwait."
 }
@@ -503,7 +503,7 @@ ggplot( gapminder, aes( x = year, y = gdpPercap) ) +
 ```
 
 ![Line plot with an overall average trend line](
-    fig/02-fig5.png
+    fig/line-plot-trendline-ggplot2.png
 ){
     alt="Line plot showing year on the x-axis and GDP per capita on the y-axis, with faint per-country lines and a bold line showing the overall average trend over time."
 }
@@ -517,7 +517,7 @@ ggplot( gapminder, aes( year, gdpPercap, group = country, color = continent ) ) 
 ```
 
 ![Line plot with logarithmic y-axis](
-    fig/02-fig6.png
+    fig/line-plot-logy-ggplot2.png
 ){
     alt="Line plot showing year on the x-axis and GDP per capita on the y-axis, this time on a logarithmic scale to better show the spread of values."
 }
