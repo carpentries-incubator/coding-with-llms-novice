@@ -248,19 +248,19 @@ Once installed, load the package into the current R session using the `library()
 library( "ggplot2" )
 ```
 
-### Create a Scatter Plot
+### Create a Line Plot
 
 Now we're ready to create our first plot!
-We'll make a scatter plot showing how GDP per capita (`gdpPercap`) has changed over time (`year`).
+We'll make a line plot showing how GDP per capita (`gdpPercap`) has changed over time (`year`).
 
 Type the following code into the R _Console_ pane and run it:
 
 ```r
-ggplot( gapminder, aes( year, gdpPercap ) ) +
-    geom_point()
+ggplot(gapminder, aes(x = year, y = gdpPercap, group = country)) +
+  geom_line()
 ```
 
-You should see a scatter plot appear in the _Plots_ pane of RStudio, with year on the x-axis and GDP per capita on the y-axis.
+You should see a line plot appear in the _Plots_ pane of RStudio, with year on the x-axis and GDP per capita on the y-axis.
 
 ::::::::::::::::::::::::::::::::::::::: challenge
 
@@ -276,16 +276,16 @@ Take a moment to look at the plot you just created. Consider these questions:
 
 ### Observations
 
-![Scatter plot of year versus GDP per capita from the gapminder dataset](
+![GDP per Capita over time for each country in the example data](
     fig/02-fig1.png
 ){
-    alt="Scatter plot showing year on the x-axis and GDP per capita on the y-axis showing a general upward trend over time with several outliers."
+    alt="Line plot of GDP per capita for each country in the example Gapminder data, at measured at five year intervals between 1952 and 2007."
 }
 
 Looking at the plot, you might notice:
 
 1. There appears to be a general upward trend in GDP per capita over time.
-2. There are several outlier points in the earlier years.
+2. A few lines stand out from the rest, including some that rise and then fall sharply in the earlier years.
 3. The high GDP values likely represent countries with significant natural resources or developed economies.
 
 :::::::::::::::::::::::::
@@ -304,8 +304,8 @@ Open your AI chatbot and submit the following prompt:
 ```
 This is my first time using R. Explain what this code does line by line:
 
-ggplot( gapminder, aes( year, gdpPercap ) ) +
-    geom_point()
+ggplot(gapminder, aes(x = year, y = gdpPercap, group = country)) +
+  geom_line()
 ```
 
 Read through the explanation carefully.
@@ -314,7 +314,7 @@ The chatbot should describe:
 - What `ggplot()` does and what its parameters mean
 - What `aes()` stands for and its role in mapping data to visual properties
 - Why we use `+` to connect the parts
-- What `geom_point()` does
+- What `geom_line()` does
 
 ### Ask Follow-up Questions
 
@@ -327,7 +327,7 @@ Or, if something else from the explanation confused you, ask about that instead!
 - How does ggplot know to plot `year` on the x-axis and not the y-axis?
 - Help me better understand the difference between a parameter (variable) and an argument (value) for a function?
 - Why does ggplot use `+` instead of something like a comma?
-- What's the difference between putting `aes()` inside `ggplot()` versus inside `geom_point()`?
+- What's the difference between putting `aes()` inside `ggplot()` versus inside `geom_line()`?
 
 ::::::::::::::::::::::::::::::::::::::: discussion
 
@@ -360,7 +360,7 @@ It's different from the pipe operator (`%>%` or `|>`) because it's specifically 
 Think of it as "adding" a layer on top of your base plot.
 
 **On `aes()` placement:** When `aes()` is in `ggplot()`, those mappings apply to all layers.
-When `aes()` is in a specific geom like `geom_point()`, those mappings only apply to that layer.
+When `aes()` is in a specific geom like `geom_line()`, those mappings only apply to that layer.
 This becomes important when you have multiple geoms in the same plot.
 
 :::::::::::::::::::::::::
@@ -400,17 +400,17 @@ This can help make it easier to understand exactly what changed and why.
 ### Try It Out! Color Points by Continent
 
 Let's use this template to make a specific modification to our gapminder plot.
-Color the points according to which continent each country belongs to.
+Color the lines according to which continent each country belongs to.
 
 Open your AI chatbot and submit the following prompt:
 
 ```
 This is my first time using R. Modify this code in the simplest way
-possible so that the points are colored by continent. Explain what
+possible so that the lines are colored by continent. Explain what
 the changes do.
 
-ggplot( gapminder, aes( year, gdpPercap ) ) +
-    geom_point()
+ggplot(gapminder, aes(x = year, y = gdpPercap, group = country)) +
+  geom_line()
 ```
 
 Read the response carefully.
@@ -418,27 +418,27 @@ The AI should explain that adding `color = continent` inside the `aes()` functio
 Your modified code should look something like this:
 
 ```r
-ggplot( gapminder, aes( year, gdpPercap, color = continent ) ) +
-    geom_point()
+ggplot(gapminder, aes(x = year, y = gdpPercap, group = country, color = continent)) +
+  geom_line()
 ```
 
 Here is one possible explanation that you might get from a chatbot (in this case ChatGPT):
 
 > **What changed?**
 >
-> - `color = continent` tells ggplot2 to use the continent column to determine the color of each point.
+> - `color = continent` tells ggplot2 to use the continent column to determine the color of each line.
 > - Because continent is a categorical variable (such as "Asia", "Europe", etc.), ggplot2 automatically gives each continent a different color.
 > - Everything else stays the same: year is still on the x-axis, and gdpPercap is still on the y-axis.
 >
 > You'll also automatically get a legend showing which color corresponds to each continent.
 
 Copy the code from the AI response into your R _Console_ pane and run it.
-You should see a scatter plot where each continent appears in a different color, with a legend automatically added to the right side.
+You should see a line plot where each continent appears in a different color, with a legend automatically added to the right side.
 
-![Scatter plot of year versus GDP per capita with points colored by continent](
+![Line plot of year versus GDP per capita with lines coloured by continent](
     fig/02-fig2.png
 ){
-    alt="Scatter plot showing year on the x-axis and GDP per capita on the y-axis, with points colored by continent showing different colors for Africa, Americas, Asia, Europe, and Oceania."
+    alt="Line plot showing year on the x-axis and GDP per capita on the y-axis, with one line per country coloured by continent, showing different colours for Africa, Americas, Asia, Europe, and Oceania."
 }
 
 ::::::::::::::::::::::::::::::::::::: challenge
@@ -448,12 +448,9 @@ You should see a scatter plot where each continent appears in a different color,
 Using the prompt template, ask the AI to make one of the following modifications to your plot.
 Pick whichever sounds most interesting to you:
 
-1. Spread out the dots so they don't overlap as much
-
+1. Reduce the overlap between the lines so the plot is easier to read
 2. Label the outlier countries with high GDP
-
 3. Add a trend line showing the overall pattern
-
 4. Change the y-axis to a logarithmic scale
 
 After you get a response:
@@ -468,61 +465,61 @@ After you get a response:
 
 Here are examples of what the AI might suggest for each modification:
 
-**Spreading out overlapping points** using `geom_jitter()`:
+**Making the overlapping lines easier to distinguish** by introducing transparency:
 
 ```r
-ggplot( gapminder, aes( year, gdpPercap, color = continent ) ) +
-    geom_jitter()
+ggplot(gapminder, aes(x = year, y = gdpPercap, group = country, color = continent)) +
+  geom_line(alpha = 0.3)
 ```
 
-![Scatter plot with jittered points colored by continent](
+![Line plot with lines coloured with 30% opacity(
     fig/02-fig3.png
 ){
-    alt="Scatter plot showing year on the x-axis and GDP per capita on the y-axis, with points jittered horizontally to reduce overlap and colored by continent."
+    alt="Modified version of the previous line plot, with transparency applied to the lines so that overlapping lines can be more easily distinguished."
 }
 
 **Labeling outlier countries** using `geom_text()`:
 
 ```r
-ggplot( gapminder, aes( year, gdpPercap, color = continent ) ) +
-    geom_point() +
+ggplot( gapminder, aes( year, gdpPercap, group = country, color = continent ) ) +
+    geom_line() +
     geom_text( data = subset( gapminder, gdpPercap > 50000 ),
                aes( label = country ),
                color = "black" )
 ```
 
-![Scatter plot with outlier countries labeled](
+![Line plot with outlier countries labeled](
     fig/02-fig4.png
 ){
-    alt="Scatter plot showing year on the x-axis and GDP per capita on the y-axis, with points colored by continent and high GDP outlier countries labeled with their names."
+    alt="Line plot showing year on the x-axis and GDP per capita on the y-axis, with one line per country coloured by continent and high-GDP outlier country labelled as Kuwait."
 }
 
 **Adding a trend line** using `geom_smooth()`:
 
 ```r
-ggplot( gapminder, aes( year, gdpPercap ) ) +
-    geom_point( aes( color = continent ) ) +
-    geom_smooth()
+ggplot( gapminder, aes( x = year, y = gdpPercap) ) +
++     geom_line( aes( group = country, color = continent ) ) +
++     geom_smooth(color = 'black')
 ```
 
-![Scatter plot with trend line](
+![Line plot with an overall average trend line](
     fig/02-fig5.png
 ){
-    alt="Scatter plot showing year on the x-axis and GDP per capita on the y-axis, with a trend line showing the overall upward pattern over time."
+    alt="Line plot showing year on the x-axis and GDP per capita on the y-axis, with faint per-country lines and a bold line showing the overall average trend over time."
 }
 
 **Using a logarithmic y-axis** with `scale_y_log10()`:
 
 ```r
-ggplot( gapminder, aes( year, gdpPercap, color = continent ) ) +
-    geom_point() +
+ggplot( gapminder, aes( year, gdpPercap, group = country, color = continent ) ) +
+    geom_line() +
     scale_y_log10()
 ```
 
-![Scatter plot with logarithmic y-axis](
+![Line plot with logarithmic y-axis](
     fig/02-fig6.png
 ){
-    alt="Scatter plot showing year on the x-axis and GDP per capita on the y-axis, this time on a logarithmic scale to better show the spread of values."
+    alt="Line plot showing year on the x-axis and GDP per capita on the y-axis, this time on a logarithmic scale to better show the spread of values."
 }
 
 The code your AI chatbot generates may differ slightly in style or syntax, but should produce similar results.
