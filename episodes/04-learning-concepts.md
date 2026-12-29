@@ -134,6 +134,7 @@ Or you could draw a concept map, e.g.
 
 ```mermaid
 graph LR
+    accTitle: Concept map of functions, parameters, and values in R
     A["Function Definition<br/>my_func <- function(x, y) {...}"]
     B["Arguments/Parameters<br/>x, y"]
     C["Return Value<br/>last expression evaluated"]
