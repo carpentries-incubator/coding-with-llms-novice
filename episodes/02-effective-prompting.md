@@ -344,6 +344,8 @@ Are there terms or concepts that are still confusing?
 - **Follow-up discoveries:** What did you learn from your follow-up questions?
 Did any answers surprise you or change how you understand the code?
 
+
+
 ::::::::::::::: solution
 
 ### Insights from Follow-up Questions
