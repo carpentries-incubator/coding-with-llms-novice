@@ -126,7 +126,7 @@ Some suggestions for how you could facilitate this discussion:
 
 * Share the response you received from the same prompt. 
   Ask learners if their responses included any suggestions that do not appear in yours.
-  If so, gather the additional suggestions in the shared notes so that you ahve a single list to work through.
+  If so, gather the additional suggestions in the shared notes so that you have a single list to work through.
 * Work through the complete list of suggestions, evaluating them one at a time. 
   Invite learners to share their thoughts, but expect to do most of the talking since you are the expert.
 * Encourage learners to reflect on this mismatch between your ability to evaluate the suggestions and theirs, and emphasise that they will continue to develop their skills as they gain more experience through practice.
