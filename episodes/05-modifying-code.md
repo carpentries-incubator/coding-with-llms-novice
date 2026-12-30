@@ -71,7 +71,7 @@ ggplot(data = africa, mapping = aes(x = year, y = lifeExp, color=continent)) +
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 ```
 
-The script can be opened and run in R Studio.
+Open R Studio and run the script above (Remember the keyboard shortcut options, cmd or Ctrl +???? to copy a script's codeblock from this lesson page).
 As long as the associated data file, `gapminder_data.csv`, is present on the Desktop, the code will produce two figures.
 
 :::::::::::::::::::::::::::::::: caution
