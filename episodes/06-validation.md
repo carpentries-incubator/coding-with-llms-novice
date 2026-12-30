@@ -36,7 +36,7 @@ Nonetheless, this study underscores the potential danger of depending solely on 
 It has been found that [LLMs perform worse on unusual and niche tasks](https://arxiv.org/abs/2607.19104), especially those that are not well-represented in their training data. 
 Since research computing tasks are often concerned with questions/data at the limits of current human understanding, you should be prepared to encounter more problems than somebody generating code for more routine tasks in well-trodden territory.
 
-Recall from Episode 3 that outputs from chatbots often have an authoritative tone, regardless of their relevance or factual accuracy. This tone can make us inclined to accept the output without critically evaluating it, but it's very important that we do.
+Recall from Episode 3 that outputs from chatbots often have an authoritative tone, regardless of their relevance or factual accuracy. This tone can make us inclined to accept the output without critically evaluating it, but it's very important that we doubt.
 
 Whether you wrote the code from scratch or generated it with AI, you are responsible for the results it produces. 
 Therefore, it is up to you to determine whether or not the output generated is accurate and/or does what you need it to do.
@@ -474,7 +474,7 @@ AI-generated code that runs cleanly and looks well-structured can still be wrong
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
 - Code that runs without errors and produces plausible-looking output can still contain logical errors.
-- It's important to check AI-generated code and in order to sport logical errors.
+- It's important to check AI-generated code and in order to spot logical errors.
 - Work out the expected answer by hand on a small dataset before running the code, then compare.
 - Print statements let you inspect intermediate values and see what the code is actually doing.
 - Focus the most scrutiny on the calculations behind the results you will report, and less scrutiny on routine boilerplate such as plotting code.
